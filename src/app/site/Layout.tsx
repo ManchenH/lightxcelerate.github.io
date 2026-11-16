@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { NAV, CONTACT_EMAIL, LINKEDIN_URL, TAGLINE } from "./content";
+import { NAV, LINKEDIN_URL, TAGLINE } from "./content";
 import { Container } from "./ui";
 import logoWordmark from "../../assets/logo-wordmark.png";
 
@@ -165,9 +165,7 @@ function Footer() {
                 <Link to={c.to} className="text-sm text-steel hover:text-ink">{c.label}</Link>
               </li>
             ))}
-            <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-steel hover:text-ink">LinkedIn</a></li>
-            <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-steel hover:text-ink">Email us</a></li>
-          </ul>
+            <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-steel hover:text-ink">LinkedIn</a></li>          </ul>
         </div>
       </Container>
       <Container className="flex flex-col gap-3 border-t border-line py-6 text-sm text-mist md:flex-row md:items-center md:justify-between">

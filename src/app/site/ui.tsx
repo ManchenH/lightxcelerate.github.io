@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router";
 import { NAV, SPEC_FOOTNOTE } from "./content";
+import { openContact } from "../components/contactForm";
 
 /** Centred page width used by every section. */
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -120,6 +121,29 @@ export function Figure({ children, caption, className = "" }: { children: ReactN
 }
 
 /** Primary (filled) and secondary (outlined) link buttons. */
+function buttonClass(variant: "primary" | "secondary") {
+  return variant === "primary"
+    ? "inline-flex items-center justify-center rounded-[6px] bg-ink px-5 py-3 text-[0.95rem] font-medium text-white transition-colors hover:bg-[#3a3b40]"
+    : "inline-flex items-center justify-center rounded-[6px] border border-ink/25 px-5 py-3 text-[0.95rem] font-medium text-ink transition-colors hover:border-ink hover:bg-white";
+}
+
+/** Button styled like ButtonLink that opens the contact form pop-up with `topic` filled in. */
+export function ContactButton({
+  topic,
+  children,
+  variant = "primary",
+}: {
+  topic: string;
+  children: ReactNode;
+  variant?: "primary" | "secondary";
+}) {
+  return (
+    <button type="button" onClick={() => openContact(topic)} className={buttonClass(variant)}>
+      {children}
+    </button>
+  );
+}
+
 export function ButtonLink({
   to,
   href,
@@ -131,10 +155,7 @@ export function ButtonLink({
   children: ReactNode;
   variant?: "primary" | "secondary";
 }) {
-  const cls =
-    variant === "primary"
-      ? "inline-flex items-center justify-center rounded-[6px] bg-ink px-5 py-3 text-[0.95rem] font-medium text-white transition-colors hover:bg-[#3a3b40]"
-      : "inline-flex items-center justify-center rounded-[6px] border border-ink/25 px-5 py-3 text-[0.95rem] font-medium text-ink transition-colors hover:border-ink hover:bg-white";
+  const cls = buttonClass(variant);
   if (href) {
     return (
       <a

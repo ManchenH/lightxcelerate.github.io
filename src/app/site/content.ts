@@ -86,7 +86,8 @@ export const JOBS = [
 
 // News and events, newest first.
 // `date` can be an exact date ("2026-12-03") or free text ("March 2027").
-// `cta` adds a button; `link` makes the headline clickable.
+// `cta` adds a button: give it `topic` to open the contact form with that topic, or `href` for a link.
+// `link` makes the headline clickable.
 export type NewsItem = {
   date: string;
   kind: "News" | "Event" | "Talk";
@@ -94,7 +95,7 @@ export type NewsItem = {
   place?: string;
   summary?: string;
   link?: string;
-  cta?: { label: string; href: string };
+  cta?: { label: string; topic: string; href?: never } | { label: string; href: string; topic?: never };
   /** YouTube video ID (the part after youtu.be/). Shown embedded on the right of the text. */
   youtubeId?: string;
   /** Event logo, shown in the left column under the date (wide screens). */
@@ -113,7 +114,7 @@ export const NEWS: NewsItem[] = [
     place: "Los Angeles, CA · Booth details to come soon",
     summary:
       "See our micro-VCSEL optical engine and talk with the team about OSFP, near-package and co-packaged optical I/O for AI systems.",
-    cta: { label: "Book a meeting", href: `mailto:${CONTACT_EMAIL}?subject=Meeting%20at%20OFC%202027` },
+    cta: { label: "Book a meeting", topic: "Meeting at OFC 2027" },
     logo: { src: ofc2027Img, alt: "OFC 2027", fit: "cover" },
   },
   {

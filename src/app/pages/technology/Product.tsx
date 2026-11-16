@@ -1,6 +1,6 @@
-import { Container, PageHeader, Row, Prose, ButtonLink, SpecFootnote } from "../../site/ui";
+import { Container, PageHeader, Row, Prose, ContactButton, SpecFootnote } from "../../site/ui";
 import { SignalChain, EngineLegend } from "../../site/Diagrams";
-import { SPECS, CONTACT_EMAIL } from "../../site/content";
+import { SPECS } from "../../site/content";
 import { BandwidthGrid } from "../../site/BriefFigures";
 
 const FORMATS = [
@@ -124,7 +124,7 @@ export default function Product() {
             </p>
           </Prose>
           <div className="mt-8">
-            <ButtonLink href={`mailto:${CONTACT_EMAIL}?subject=Datasheet%20request`}>Request the datasheet</ButtonLink>
+            <ContactButton topic="Datasheet request">Request the datasheet</ContactButton>
           </div>
         </Row>
         <SpecFootnote />

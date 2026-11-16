@@ -1,5 +1,5 @@
-import { Container, PageHeader, ButtonLink } from "../site/ui";
-import { NEWS, LINKEDIN_URL, CONTACT_EMAIL } from "../site/content";
+import { Container, PageHeader, ButtonLink, ContactButton } from "../site/ui";
+import { NEWS, LINKEDIN_URL } from "../site/content";
 
 /** "2026-12-03" → "December 3, 2026". Anything else (e.g. "March 2027") is shown as written. */
 function formatDate(value: string) {
@@ -82,7 +82,8 @@ export default function News() {
                   {n.summary && <p className="mt-3 max-w-[64ch] leading-relaxed text-steel">{n.summary}</p>}
                   {(n.cta || n.link || n.youtubeId) && (
                     <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      {n.cta && <ButtonLink href={n.cta.href}>{n.cta.label}</ButtonLink>}
+                      {n.cta?.topic && <ContactButton topic={n.cta.topic}>{n.cta.label}</ContactButton>}
+                      {n.cta?.href && <ButtonLink href={n.cta.href}>{n.cta.label}</ButtonLink>}
                       {n.youtubeId && (
                         <a
                           href={`https://youtu.be/${n.youtubeId}`}
@@ -113,13 +114,13 @@ export default function News() {
         <div className="mt-14 max-w-[56ch]">
           <h2 className="text-2xl font-semibold text-ink">Stay in touch</h2>
           <p className="mt-3 text-lg leading-relaxed text-steel">
-            Follow LightXcelerate on LinkedIn to hear about news and events first. For press and speaking requests, email us.
+            Follow LightXcelerate on LinkedIn to hear about news and events first. For press and speaking requests, send us a message.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={LINKEDIN_URL}>Follow on LinkedIn</ButtonLink>
-            <ButtonLink href={`mailto:${CONTACT_EMAIL}?subject=Press%20inquiry`} variant="secondary">
+            <ContactButton topic="Press inquiry" variant="secondary">
               Press inquiries
-            </ButtonLink>
+            </ContactButton>
           </div>
         </div>
       </Container>
