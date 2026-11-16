@@ -3,6 +3,7 @@
 export const TALLY_FORM_ID = "RWxed9";
 
 const EMBED_SCRIPT = "https://tally.so/widgets/embed.js";
+const APPLY_EMAIL = "manchen@lightxcelerate.com";
 
 declare global {
   interface Window {
@@ -42,6 +43,10 @@ export async function openApplication(position: string) {
       hiddenFields: { position },
     });
   } catch {
-    window.open(`https://tally.so/r/${TALLY_FORM_ID}?position=${encodeURIComponent(position)}`, "_blank", "noopener");
+    // Pop-up script blocked: open the form in a new tab. If that's blocked too, start an email instead.
+    const tab = window.open(`https://tally.so/r/${TALLY_FORM_ID}?position=${encodeURIComponent(position)}`, "_blank");
+    if (!tab) {
+      window.location.href = `mailto:${APPLY_EMAIL}?subject=${encodeURIComponent(`Application: ${position}`)}`;
+    }
   }
 }

@@ -1,0 +1,170 @@
+/*
+  LightXcelerate site tokens.
+  Change a color here and it updates everywhere it is used
+  (e.g. bg-paper, text-ink, border-line, text-signal).
+*/
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Greys carry the design; purple #7030A0 is the only accent. */
+  --color-paper: #f4f4f5;   /* page background */
+  --color-white: #ffffff;   /* raised surfaces */
+  --color-ink: #222326;     /* headings, primary text, primary buttons, dark panels */
+  --color-steel: #54565b;   /* body text */
+  --color-mist: #707278;    /* captions, secondary labels (AA on white) */
+  --color-line: #dcdcdf;    /* hairlines and borders */
+  --color-signal: #7030a0;  /* the accent: links, tabs, active states, charts */
+  --color-glow: #b58ad6;    /* lighter accent: lit fiber cores, fills */
+  --color-haze: #f4eef9;    /* faint accent wash */
+  --color-onink: #b8b9be;   /* secondary text on dark panels */
+  --color-onink-accent: #d2b4ea; /* accent text on dark panels */
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Numbers in spec tables line up */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero fiber: cores light up once, centre outwards, then keep shimmering gently.
+   Each element runs two animations: the light-up, then an endless slow "breath"
+   (3.2 s, keep in sync with TWINKLE in Fiber.tsx). Delays for both are set per core. */
+@keyframes core-light {
+  from {
+    fill: var(--color-white);
+  }
+  to {
+    fill: var(--color-glow);
+  }
+}
+@keyframes core-twinkle {
+  0%,
+  100% {
+    fill: var(--color-glow);
+  }
+  50% {
+    fill: #d3bce6;
+  }
+}
+@keyframes halo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes halo-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+.fiber-core {
+  fill: var(--color-white);
+  animation:
+    core-light 0.5s ease-out forwards,
+    core-twinkle 3.2s ease-in-out infinite;
+}
+.fiber-halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    halo-in 0.8s ease-out forwards,
+    halo-twinkle 3.2s ease-in-out infinite;
+}
+
+/* Hero fiber lanes can be switched off and on by clicking a core */
+@keyframes core-dim {
+  from {
+    fill: var(--color-glow);
+  }
+  to {
+    fill: var(--color-white);
+  }
+}
+@keyframes halo-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.fiber-core.is-off {
+  fill: var(--color-white);
+  animation: core-dim 0.3s ease-out forwards;
+}
+.fiber-halo.is-off {
+  opacity: 0;
+  animation: halo-out 0.3s ease-out forwards;
+}
+.fiber-core.is-relit {
+  animation:
+    core-light 0.35s ease-out forwards,
+    core-twinkle 3.2s ease-in-out infinite;
+}
+.fiber-halo.is-relit {
+  animation:
+    halo-in 0.5s ease-out forwards,
+    halo-twinkle 3.2s ease-in-out infinite;
+}
+.fiber-lane {
+  cursor: pointer;
+  outline: none;
+}
+.fiber-lane .fiber-core {
+  transition: stroke 0.15s, stroke-width 0.15s;
+}
+.fiber-lane:hover .fiber-core,
+.fiber-lane:focus-visible .fiber-core {
+  stroke: var(--color-signal);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fiber-core {
+    animation: none;
+    fill: var(--color-glow);
+  }
+  .fiber-halo {
+    animation: none;
+    opacity: 1;
+  }
+  .fiber-core.is-off {
+    animation: none;
+    fill: var(--color-white);
+  }
+  .fiber-halo.is-off {
+    animation: none;
+    opacity: 0;
+  }
+}
