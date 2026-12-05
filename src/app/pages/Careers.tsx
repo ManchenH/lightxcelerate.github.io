@@ -8,7 +8,7 @@ export default function Careers() {
       <PageHeader
         group="Careers"
         title="Join us in building AI's optical future."
-        intro="We are looking for engineers who want to turn breakthrough physics into production hardware. Small team, hard problems and real ownership from day one."
+        intro="We are looking for people who want to turn breakthrough physics into production hardware, from the lab to our customers' AI systems. Small team, hard problems and real ownership from day one."
       />
       <Container>
         <Row title="Open roles" lead="Select a role to open the application form.">
