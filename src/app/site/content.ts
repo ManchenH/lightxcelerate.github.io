@@ -65,6 +65,12 @@ export const SPEC_FOOTNOTE =
 // Open roles. Each Apply button opens the application form with the role name filled in.
 export const JOBS = [
   {
+    title: "SVP, Corporate Development & Strategic Alliances",
+    type: "Flexible (full-time or part-time)",
+    location: `${COMPANY.usCity}, USA`,
+    desc: "Lead executive partnerships with OEMs, hyperscalers and chip companies, from first introductions to strategic agreements.",
+  },
+  {
     title: "Optoelectronic Device Engineer",
     type: "Full-time",
     location: JOB_LOCATION,
@@ -163,4 +169,3 @@ export const NEWS: NewsItem[] = [
     logo: { src: ofc2026Img, alt: "Manchen Hu presenting at OFC 2026", fit: "cover" },
   },
 ];
-
